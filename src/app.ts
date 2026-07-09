@@ -1,18 +1,18 @@
 import express from "express";
-import { prisma } from "./app/config/prisma";
+
+import globalErrorHandler from "./app/middlewares/globalErrorHandler";
+import notFound from "./app/middlewares/notFound";
 
 const app = express();
 
 app.use(express.json());
 
-app.get("/", async (req, res) => {
-  const count = await prisma.user.count();
-
-  res.json({
-    success: true,
-    totalUsers: count,
-    message: "FixItNow API Running",
-  });
+app.get("/", (req, res) => {
+  res.send("FixItNow API");
 });
+
+app.use(globalErrorHandler);
+
+app.use(notFound);
 
 export default app;
